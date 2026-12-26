@@ -75,3 +75,25 @@ compte ne voit que ses propres commandes.
 
 Pour le périmètre et les règles fonctionnelles, voir
 [`docs/conception.md`](docs/conception.md).
+
+## Versionner et publier sur GitHub
+
+Les fichiers locaux `.env` et les configurations privées sont exclus par
+`.gitignore`. Avant chaque commit, vérifiez les fichiers concernés :
+
+```powershell
+git status
+git add .
+git commit -m "feat: décrire la modification"
+```
+
+Pour publier le projet, créez d'abord un dépôt GitHub vide, puis associez-le
+comme dépôt distant et envoyez la branche principale :
+
+```powershell
+git remote add origin https://github.com/<votre-compte>/wm-livraison.git
+git branch -M main
+git push -u origin main
+```
+
+Ne copiez jamais le contenu de `.env` dans un dépôt public.
