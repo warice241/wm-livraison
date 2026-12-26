@@ -46,6 +46,7 @@ if ($databasePort === false) {
 return [
     'environment' => $readEnvironment('APP_ENV', 'development'),
     'debug' => $debugValue,
+    'timezone' => 'Africa/Libreville',
     'database' => [
         'host' => $readEnvironment('DB_HOST', '127.0.0.1'),
         'port' => $databasePort,

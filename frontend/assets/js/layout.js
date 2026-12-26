@@ -79,20 +79,21 @@
   }
 
   function formatPrice(price) {
-    return new Intl.NumberFormat('fr-FR', {
+    return new Intl.NumberFormat('fr-GA', {
       style: 'currency',
-      currency: 'EUR'
+      currency: 'XAF'
     }).format(Number(price));
   }
 
   function formatDate(date) {
-    const value = new Date(date.replace(' ', 'T'));
+    const value = new Date(`${date.replace(' ', 'T')}+01:00`);
 
     if (Number.isNaN(value.getTime())) {
       return '—';
     }
 
-    return new Intl.DateTimeFormat('fr-FR', {
+    return new Intl.DateTimeFormat('fr-GA', {
+      timeZone: 'Africa/Libreville',
       day: '2-digit',
       month: 'short',
       year: 'numeric'

@@ -1,0 +1,2 @@
+ALTER TABLE commandes
+    MODIFY prix DECIMAL(12, 0) NOT NULL;

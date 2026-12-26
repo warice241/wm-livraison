@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS commandes (
     lieu_depart VARCHAR(255) NOT NULL,
     lieu_arrivee VARCHAR(255) NOT NULL,
     description TEXT NOT NULL,
-    prix DECIMAL(10, 2) NOT NULL,
+    prix DECIMAL(12, 0) NOT NULL,
     statut ENUM('En attente', 'En cours', 'Livrée', 'Annulée')
         NOT NULL DEFAULT 'En attente',
     date_creation TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

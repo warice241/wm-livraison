@@ -2,6 +2,8 @@
 
 Application web de gestion des commandes de livraison, réalisée en HTML, CSS,
 JavaScript, PHP et MySQL pour fonctionner sous XAMPP.
+L'application est configurée pour Libreville : montants en francs CFA (XAF),
+indicatif gabonais `+241` et fuseau horaire `Africa/Libreville`.
 
 ## État du projet
 
@@ -30,6 +32,12 @@ Le script SQL crée lui-même la base de données. Le compte MySQL `root` sans m
 de passe est la configuration XAMPP locale habituelle, mais elle peut différer
 selon votre installation.
 
+Pour une base existante créée avec une ancienne version du projet, sauvegardez
+d'abord la base puis importez `backend\database\migrations\001_currency_xaf.sql`
+dans phpMyAdmin. Cette migration arrondit les anciennes décimales et ne convertit
+pas les montants précédemment saisis en euros vers le XAF : convertissez les
+données réelles séparément avant de l'appliquer.
+
 ## Configuration locale
 
 Copiez `.env.example` vers `.env` et adaptez les valeurs de connexion à votre
@@ -56,6 +64,7 @@ compte ne voit que ses propres commandes.
 
 - Syntaxe PHP vérifiée avec `C:\xampp\php\php.exe -l`.
 - Connexion PDO à `wm_livraison` vérifiée sous XAMPP.
+- Fuseau serveur et affichage des prix configurés pour Libreville et le XAF.
 - API testée avec deux comptes : CSRF, authentification, CRUD, validation des
   statuts et isolation des commandes.
 - Parcours HTML testé dans le navigateur, y compris la connexion, l'ajout et la

@@ -122,10 +122,10 @@ final class CommandeController
             !is_numeric($priceString)
             || !is_finite((float) $priceString)
             || (float) $priceString < 0
-            || (float) $priceString > 99999999.99
-            || preg_match('/^\d+(?:\.\d{1,2})?$/D', $priceString) !== 1
+            || (float) $priceString > 999999999999
+            || preg_match('/^\d+$/D', $priceString) !== 1
         ) {
-            $errors['prix'] = 'Le prix doit être positif et comporter au maximum deux décimales.';
+            $errors['prix'] = 'Le prix doit être un montant entier supérieur ou égal à zéro en FCFA.';
         } else {
             $fields['prix'] = $priceString;
         }

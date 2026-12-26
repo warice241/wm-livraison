@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr-GA">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,10 +25,10 @@
           <form id="commande-form" novalidate>
             <div class="form-grid">
               <div class="field-group"><label for="nom_client">Nom du client</label><input id="nom_client" name="nom_client" maxlength="150" required></div>
-              <div class="field-group"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" maxlength="30" autocomplete="tel" required></div>
-              <div class="field-group"><label for="lieu_depart">Lieu de départ</label><input id="lieu_depart" name="lieu_depart" maxlength="255" required></div>
-              <div class="field-group"><label for="lieu_arrivee">Lieu d'arrivée</label><input id="lieu_arrivee" name="lieu_arrivee" maxlength="255" required></div>
-              <div class="field-group"><label for="prix">Prix (€)</label><input id="prix" name="prix" type="number" min="0" max="99999999.99" step="0.01" inputmode="decimal" required></div>
+              <div class="field-group"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" maxlength="30" autocomplete="tel" placeholder="+241 06 12 34 56" required></div>
+              <div class="field-group"><label for="lieu_depart">Lieu de départ</label><input id="lieu_depart" name="lieu_depart" maxlength="255" placeholder="Quartier ou repère, Libreville" required></div>
+              <div class="field-group"><label for="lieu_arrivee">Lieu d'arrivée</label><input id="lieu_arrivee" name="lieu_arrivee" maxlength="255" placeholder="Quartier ou repère, Libreville" required></div>
+              <div class="field-group"><label for="prix">Prix (FCFA)</label><input id="prix" name="prix" type="number" min="0" max="999999999999" step="1" inputmode="numeric" required></div>
               <div class="field-group field-full"><label for="description">Description du colis</label><textarea id="description" name="description" rows="4" maxlength="3000" required></textarea></div>
             </div>
             <p class="form-feedback" id="form-feedback" role="alert" aria-live="assertive"></p>

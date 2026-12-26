@@ -6,6 +6,9 @@ WM Livraison permet à un utilisateur de créer un compte, de se connecter et de
 gérer ses propres commandes de livraison. L'application doit fonctionner avec
 Apache et MySQL fournis par XAMPP, PHP côté serveur et HTML/CSS/JavaScript côté
 navigateur.
+Elle cible Libreville : le prix est exprimé en francs CFA (XAF), le téléphone
+peut être saisi avec l'indicatif `+241` et les dates utilisent
+`Africa/Libreville` (UTC+1).
 
 Le périmètre de l'examen est volontairement limité aux clients, commandes et
 statuts de livraison. Le paiement en ligne, le suivi GPS, les rôles
@@ -74,6 +77,7 @@ wm-livraison/
 - `backend/middleware/` : contrôle de session et de jeton CSRF.
 - `backend/public/index.php` : point d'entrée unique de l'API.
 - `backend/database/schema.sql` : création de la base et des tables.
+- `backend/database/migrations/` : adaptations du schéma pour une base existante.
 - `docs/` : conception et documentation du projet.
 
 ## 4. Données et relation
@@ -84,7 +88,7 @@ La base `wm_livraison` contient au minimum :
   `mot_de_passe` (empreinte créée avec `password_hash()`), `date_creation`.
 - `commandes` : `id` (clé primaire), `utilisateur_id` (clé étrangère),
   `nom_client`, `telephone`, `lieu_depart`, `lieu_arrivee`, `description`,
-  `prix`, `statut`, `date_creation`.
+  `prix` en FCFA entiers, `statut`, `date_creation`.
 
 La relation est de un à plusieurs : un utilisateur possède plusieurs commandes ;
 chaque commande appartient à un seul utilisateur. La suppression d'un compte
