@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243a">
+  <base href="/wm-livraison/">
+  <title>Connexion — WM Livraison</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="brand auth-brand" href="./"><span class="brand-mark">WM</span><span>WM <b>Livraison</b></span></a>
+    <p class="eyebrow">HEUREUX DE VOUS REVOIR</p>
+    <h1>Connexion</h1>
+    <p class="muted">Connectez-vous pour retrouver vos commandes.</p>
+    <form id="auth-form" data-mode="login" novalidate>
+      <label for="email">Adresse e-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="191" required>
+      <label for="mot_de_passe">Mot de passe</label>
+      <input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="current-password" required>
+      <p class="form-feedback" id="form-feedback" role="alert" aria-live="assertive"></p>
+      <button class="button button-primary button-wide" type="submit">Se connecter</button>
+    </form>
+    <p class="auth-switch">Pas encore de compte ? <a href="pages/inscription.html">Créer un compte</a></p>
+  </main>
+</body>
+</html>

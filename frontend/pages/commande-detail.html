@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243a">
+  <base href="/wm-livraison/">
+  <title>Détail de la commande — WM Livraison</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/commande-detail.js" defer></script>
+</head>
+<body data-page="commandes" data-title="Détail de la commande">
+  <div class="app-frame">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app-content">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content page-narrow">
+        <a class="back-link" href="pages/commandes.html">← Retour aux commandes</a>
+        <div class="page-heading compact-heading">
+          <div><p class="eyebrow">SUIVI DE LIVRAISON</p><h1>Détail de la commande</h1><p class="muted" id="order-reference">Chargement…</p></div>
+          <a class="button button-secondary" id="edit-order" href="#">Modifier</a>
+        </div>
+        <section class="panel detail-panel">
+          <div class="detail-grid">
+            <div class="detail-item"><span>Client</span><strong id="detail-client">—</strong></div>
+            <div class="detail-item"><span>Téléphone</span><strong id="detail-phone">—</strong></div>
+            <div class="detail-item"><span>Lieu de départ</span><strong id="detail-start">—</strong></div>
+            <div class="detail-item"><span>Lieu d'arrivée</span><strong id="detail-destination">—</strong></div>
+            <div class="detail-item"><span>Prix</span><strong id="detail-price">—</strong></div>
+            <div class="detail-item"><span>Date de création</span><strong id="detail-date">—</strong></div>
+            <div class="detail-item detail-full"><span>Description du colis</span><p id="detail-description">—</p></div>
+          </div>
+          <div class="status-editor">
+            <label for="detail-status">Statut de livraison</label>
+            <div class="inline-form">
+              <select id="detail-status">
+                <option>En attente</option><option>En cours</option><option>Livrée</option><option>Annulée</option>
+              </select>
+              <button class="button button-primary" id="save-status" type="button">Mettre à jour</button>
+            </div>
+            <p class="feedback" id="page-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

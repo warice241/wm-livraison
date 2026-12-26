@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243a">
+  <base href="/wm-livraison/">
+  <title>Nouvelle commande — WM Livraison</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/commande-form.js" defer></script>
+</head>
+<body data-page="commandes" data-title="Nouvelle commande">
+  <div class="app-frame">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app-content">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content page-narrow">
+        <a class="back-link" href="pages/commandes.html">← Retour aux commandes</a>
+        <div class="page-heading compact-heading">
+          <div><p class="eyebrow">GESTION DES LIVRAISONS</p><h1 id="form-title">Nouvelle commande</h1><p class="muted">Renseignez les informations du colis et du trajet.</p></div>
+        </div>
+        <section class="panel form-panel">
+          <form id="commande-form" novalidate>
+            <div class="form-grid">
+              <div class="field-group"><label for="nom_client">Nom du client</label><input id="nom_client" name="nom_client" maxlength="150" required></div>
+              <div class="field-group"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" maxlength="30" autocomplete="tel" required></div>
+              <div class="field-group"><label for="lieu_depart">Lieu de départ</label><input id="lieu_depart" name="lieu_depart" maxlength="255" required></div>
+              <div class="field-group"><label for="lieu_arrivee">Lieu d'arrivée</label><input id="lieu_arrivee" name="lieu_arrivee" maxlength="255" required></div>
+              <div class="field-group"><label for="prix">Prix (€)</label><input id="prix" name="prix" type="number" min="0" max="99999999.99" step="0.01" inputmode="decimal" required></div>
+              <div class="field-group field-full"><label for="description">Description du colis</label><textarea id="description" name="description" rows="4" maxlength="3000" required></textarea></div>
+            </div>
+            <p class="form-feedback" id="form-feedback" role="alert" aria-live="assertive"></p>
+            <div class="form-actions"><a class="button button-secondary" href="pages/commandes.html">Annuler</a><button class="button button-primary" type="submit">Enregistrer la commande</button></div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

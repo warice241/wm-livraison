@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243a">
+  <base href="/wm-livraison/">
+  <title>Commandes — WM Livraison</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/commandes.js" defer></script>
+</head>
+<body data-page="commandes" data-title="Gestion des commandes">
+  <div class="app-frame">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app-content">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-content">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">VOTRE ACTIVITÉ</p>
+            <h1>Gestion des commandes</h1>
+            <p class="muted">Consultez et mettez à jour vos livraisons.</p>
+          </div>
+          <a class="button button-primary" href="pages/commande-form.html">＋ Nouvelle commande</a>
+        </div>
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h2>Toutes les commandes</h2><p class="muted" id="order-count">Chargement…</p></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Client</th><th>Téléphone</th><th>Trajet</th><th>Statut</th><th>Prix</th><th>Date</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+              <tbody id="orders-list"><tr><td colspan="7" class="table-message">Chargement des commandes…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <p class="feedback" id="page-feedback" role="status" aria-live="polite"></p>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
